@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@ViewBag.Title - PODManagement</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    @Styles.Render("~/Content/css")
+
+    <!-- PODManagement Landing CSS -->
+    <link href="~/Content/PODManagement.css" rel="stylesheet" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        /* ================= POD MANAGEMENT LAYOUT ================= */
+        .PODManagement-body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ================= NAVBAR ================= */
+        .PODManagement-navbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e6ecf5;
+            padding: 12px 0;
+            box-shadow: 0 2px 10px rgba(47,95,167,0.05);
+        }
+
+            /* NAV LINKS */
+            .PODManagement-navbar .navbar-nav > li > a {
+                font-weight: 500;
+                transition: all .25s ease;
+            }
+
+                .PODManagement-navbar .navbar-nav > li > a:hover {
+                    color: #2F5FA7 !important;
+                }
+
+        /* DEMO BUTTON */
+        .PODManagement-demo-btn {
+            background: linear-gradient( 135deg, #2F5FA7, #4F7FD8 );
+            color: #fff !important;
+            border-radius: 8px;
+            padding: 8px 18px !important;
+            margin-left: 12px;
+            font-weight: 600;
+            transition: all .3s ease;
+            margin-top: 10px;
+        }
+
+            .PODManagement-demo-btn:hover {
+                background: linear-gradient( 135deg, #244E8E, #3E6FCC );
+                transform: translateY(-1px);
+            }
+
+        /* ================= BRAND LOGO ================= */
+        .PODManagement-brand {
+            display: flex;
+            align-items: center;
+            padding: 0;
+        }
+
+        .PODManagement-logo {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* ================= PAGE OFFSET ================= */
+        .PODManagement-main {
+            margin-top: 75px;
+        }
+
+        /* ================= FOOTER ================= */
+        .PODManagement-footer {
+            padding: 60px 20px;
+            border-top: 1px solid #e6ecf5;
+        }
+
+            .PODManagement-footer .Footer-logo {
+                font-weight: 700;
+                font-size: 24px;
+                background: linear-gradient( 90deg, #2F5FA7, #4F7FD8, #8FB3F4 );
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            .PODManagement-footer .Footer-links a {
+                margin: 0 12px;
+                color: #64748b;
+                text-decoration: none;
+                font-weight: 500;
+                transition: all .25s ease;
+            }
+
+                .PODManagement-footer .Footer-links a:hover {
+                    color: #2F5FA7;
+                }
+
+            .PODManagement-footer p {
+                color: #94a3b8;
+            }
+    </style>
+</head>
+
+<body class="PODManagement-body">
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar PODManagement-navbar navbar-fixed-top">
+        <div class="container">
+
+            <!-- Logo -->
+            <div class="navbar-header">
+                <button type="button"
+                        class="navbar-toggle"
+                        data-toggle="collapse"
+                        data-target="#PODNav">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+
+                <a class="navbar-brand PODManagement-brand" href="@Url.Action("PODManagement","Home")">
+                    <img src="~/Content/Images/portaz_logo.png"
+                         alt="PODManagement Logo"
+                         class="PODManagement-logo" />
+                </a>
+            </div>
+
+            <!-- Menu -->
+            <div class="collapse navbar-collapse" id="PODNav">
+                <ul class="nav navbar-nav navbar-right">
+                    <li>@Html.ActionLink("Home", "PODManagement", "Home")</li>
+                    <li>@Html.ActionLink("Features", "Features", "Home")</li>
+                    <li>@Html.ActionLink("Contact", "Contact", "Home")</li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- ================= PAGE CONTENT ================= -->
+    <main class="PODManagement-main">
+        @RenderBody()
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="PODManagement-footer">
+        <div class="container text-center">
+
+            <!-- Logo -->
+            <div class="footer-logo-wrapper">
+                <a href="@Url.Action("PODManagement","Home")">
+                    <img src="~/Content/Images/portaz_logo.png" alt="PODManagement Logo" class="PODManagement-logo" />
+                </a>
+            </div>
+
+            <!-- Footer title -->
+            <h3 class="Footer-logo">POD Management</h3>
+
+            <!-- Description -->
+            <p>
+                Capture Proof of Delivery instantly and accelerate billing for your transport business.
+            </p>
+
+            <!-- Footer navigation links -->
+            <div class="Footer-links">
+                <a href="@Url.Action("PODManagement","Home")">Home</a>
+                <a href="@Url.Action("Features","Home")">Features</a>
+                <a href="@Url.Action("Contact","Home")">Contact</a>
+            </div>
+
+            <hr />
+
+            <!-- Copyright -->
+            <p class="copyright">
+                © @DateTime.Now.Year PODManagement. All Rights Reserved.
+            </p>
+
+        </div>
+    </footer>
+
+    <!-- ================= SCRIPTS ================= -->
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>
